@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bula Vòlia</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: #C3C3E8;
+      color: #000000;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #a09ed8;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0 0 5px 0;
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .header .date {
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .search {
+      margin-bottom: 25px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .search input:focus {
+      border-color: #a09ed8;
+    }
+
+    .category {
+      margin-bottom: 30px;
+    }
+
+    .category-title {
+      background: #a09ed8;
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .product {
+      background: #f9f9f9;
+      border-left: 4px solid #a09ed8;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: translateX(4px);
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .composition {
+      font-size: 12px;
+      color: #555555;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 15px 10px;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+
+      <!-- ----------------------------------------------HTML----------------------------------------------------- -->
+
+ <body>
+  <div class="wrapper">
+   <div class="container">
+    <header class="header">
+     <h1 id="page-title">Produtos &amp; Composição</h1>
+     <div class="date">
+      Dezembro 2025 (PT-BR)
+     </div>
+    </header>
+    <div class="search"><input type="text" id="searchInput" placeholder="🔍 Buscar produto ou ingrediente..." aria-label="Buscar produtos">
+    </div>
+    <main id="productList">
+
+        <!-- PREPARADORES -->
+     <div class="category" data-category="preparadores">
+      <h2 class="category-title">PREPARADORES</h2>
+
+      <div class="product" data-search="prep nail spray alcool etilico">
+       <div class="product-name">
+        Prep Nail Spray
+       </div>
+       <div class="composition">
+        ÁLCOOL ETÍLICO, ÁGUA, CORANTE VERMELHO DE AZORRUBINA, CORANTE VERMELHO 45100, PERFUME, EXTRATO DA SEMENTE DE ERVA-DOCE.
+       </div>
+      </div>
+
+      <div class="product" data-search="desidrat desidratador unhas acetato butila etila nitrocelulose">        
+       <div class="product-name">
+        Desidratador de Unhas
+       </div>
+       <div class="composition">
+        ACETATO DE BUTILA, ACETATO DE ETILA, NITROCELULOSE, TOLUENO, ACETILCITRATO DE TRIBUTILA, ISOPROPANOL, RESINA TOSILAMIDA/FORMALDEÍDO, ESTEARALCÔNIO HECTORITA.
+       </div>
+      </div>
+
+      <div class="product" data-search="primer acido metacrilico">
+       <div class="product-name">
+        Primer Ácido
+       </div>
+       <div class="composition">
+        ACETATO DE BUTILA, ACETATO DE ETILA, NITROCELULOSE, TOLUENO, ACETILCITRATO DE TRIBUTILA, ISOPROPANOL, RESINA TOSILAMIDA/FORMALDEÍDO, 
+        ESTEARALCÔNIO HECTORITA, ACETATO DE TOCOFERILA, ÁCIDO METACRÍLICO.
+       </div>
+      </div>
+
+      <div class="product" data-search="primer adesivador acetato">
+       <div class="product-name">
+        Primer Adesivador
+       </div>
+       <div class="composition">
+        ACETATO DE ETILA, COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, ACETATO DE TOCOFERILA.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel base clear copolimero">
+       <div class="product-name">
+        Gel Base Clear
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, SÍLICA, BUTIL-HIDROXITOLUENO. 
+        PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="fibra vidro unhas borosilicato">
+       <div class="product-name">
+        Fibra de Vidro para Unhas
+       </div>
+       <div class="composition">
+        BOROSILICATO DE CÁLCIO E ALUMÍNIO.
+       </div>
+      </div>
+
+     </div>
+
+      <!-- --------------------------------------------------------------------------------------------------- -->
+    
+          <!-- GEL CLASSIC VÒLIA -->
+     <div class="category" data-category="geis">
+      <h2 class="category-title">GÉIS VÒLIA - LINHA CLASSIC</h2>
+
+      <div class="product" data-search="gel classic blanc branco">
+       <div class="product-name">
+        Gel Classic Blanc
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic clear transparente">
+       <div class="product-name">
+        Gel Classic Clear
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic cover">
+       <div class="product-name">
+        Gel Classic Cover
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic crystal cristal">
+       <div class="product-name">
+        Gel Classic Crystal
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic nude">
+       <div class="product-name">
+        Gel Classic Nude
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic pink rosa">
+       <div class="product-name">
+        Gel Classic Pink
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+      <div class="product" data-search="gel classic blush">
+       <div class="product-name">
+        Gel Classic Blush
+       </div>
+       <div class="composition">
+        COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIPROPILA, HIDROXICICLOEXIL FENIL CETONA, FENILFOSFINATO DE ETIL TRIMETILBENZOILA, 
+        SÍLICA, BUTIL-HIDROXITOLUENO. PODE CONTER: CORANTE BRANCO 77891, CORANTE AMARELO 77492, CORANTE VERMELHO 77491, CORANTE PRETO 77499.
+       </div>
+      </div>
+
+     </div>
+
+          <!-- -------------------------------------------FINALIZADORES-------------------------------------------------------- -->
+
+<div class="category" data-category="finalizadores">
+  <h2 class="category-title">FINALIZADORES</h2>
+
+  <div class="product" data-search="oleo parfum perfume esqualano">
+    <div class="product-name">
+      Óleo de Parfum
+    </div>
+    <div class="composition">
+      DECAMETILCICLOPENTASILOXANO, ESQUALANO, ISONONANOATO DE ISONONILA, TOCOFEROL, 
+      ÓLEO DE SEMENTE DE UVA, PERFUME, ÓLEO DA SEMENTE DE JOJOBA, ÓLEO DE ABACATE, 
+      ÓLEO DA SEMENTE DE AMÊNDOA-DOCE.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat blanc">
+    <div class="product-name">
+      Top Coat Blanc 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, HIDROXICICLOEXIL FENIL CETONA, 
+      TRIACRILATO DE TRIMETILPROPANO, CORANTE BRANCO 77120.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat clear">
+    <div class="product-name">
+      Top Coat Clear 9g
+    </div>
+    <div class="composition">
+      METACRILATO DE HIDROXIETILA, TRIACRILATO DE TRIMETILPROPANO, 
+      HIDROXICICLOEXIL FENIL CETONA, COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, 
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat cover">
+    <div class="product-name">
+      Top Coat Cover 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, HIDROXICICLOEXIL FENIL CETONA, 
+      TRIACRILATO DE TRIMETILPROPANO, CORANTE VERMELHO DE ERITROSINA DISSÓDICA 45430.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat gold">
+    <div class="product-name">
+      Top Coat Gold 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      TRIACRILATO DE TRIMETILPROPANO, HIDROXICICLOEXIL FENIL CETONA, 
+      COPOLÍMERO DE METACRILOIL ETIL BETAÍNA/ACRILATOS, MICA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat matte">
+    <div class="product-name">
+      Top Coat Matte 9g
+    </div>
+    <div class="composition">
+      METACRILATO DE HIDROXIETILA, ETILENO DISTEARAMIDA, 
+      ÓXIDO DE TRIMETILBENZOIL DIFENILFOSFINA, HIDROXICICLOEXIL FENIL CETONA, 
+      SÍLICA, COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat pink">
+    <div class="product-name">
+      Top Coat Pink 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, HIDROXICICLOEXIL FENIL CETONA, 
+      TRIACRILATO DE TRIMETILPROPANO, CORANTE VERMELHO DE ERITROSINA DISSÓDICA 45430.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat silver">
+    <div class="product-name">
+      Top Coat Silver 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      TRIACRILATO DE TRIMETILPROPANO, HIDROXICICLOEXIL FENIL CETONA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, MICA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat rose gold">
+    <div class="product-name">
+      Top Coat Rosé Gold 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, TRIACRILATO DE TRIMETILOLPROPANO, 
+      HIDROXICICLOEXIL FENIL CETONA, MICA, CORANTE VERMELHO DE ERITROSINA DISSÓDICA 45430.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat eggshell matte">
+    <div class="product-name">
+      Top Coat Eggshell Matte 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      ETILENO DISTEARAMIDA, TRIACRILATO DE TRIMETILOLPROPANO, 
+      HIDROXICICLOEXIL FENIL CETONA, SÍLICA, MICA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat butterfly pink">
+    <div class="product-name">
+      Top Coat Butterfly Pink 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      TRIACRILATO DE TRIMETILOLPROPANO, HIDROXICICLOEXIL FENIL CETONA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, MICA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat holoshine">
+    <div class="product-name">
+      Top Coat Holoshine 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      TRIACRILATO DE TRIMETILOLPROPANO, HIDROXICICLOEXIL FENIL CETONA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, MICA.
+    </div>
+  </div>
+
+  <div class="product" data-search="top coat white glow">
+    <div class="product-name">
+      Top Coat White Glow 9g
+    </div>
+    <div class="composition">
+      COPOLÍMERO DE ÁCIDO METACRÍLICO E ACRILATO DE ETILA, METACRILATO DE HIDROXIETILA, 
+      TRIACRILATO DE TRIMETILOLPROPANO, HIDROXICICLOEXIL FENIL CETONA, 
+      COPOLÍMERO DE ACRILATOS/METACRILOILOXIETIL FOSFATO, MICA, CORANTE BRANCO 77120.
+    </div>
+  </div>
+
+</div>
+
+
+          <!-- --------------------------------------------------------------------------------------------------- -->
+
+         <!-- ACRÍLICO VÒLIA -->
+      <div class="category" data-category="acrilico">
+      <h2 class="category-title">ACRÍLICO VÒLIA</h2>
+
+      <div class="product" data-search="po acrilico unhas polimetilmetacrilato">
+       <div class="product-name">
+        Pó Acrílico para Unhas
+       </div>
+       <div class="composition">
+        POLIETILMETACRILATO, POLIMETILMETACRILATO, PERÓXIDO DE BENZOÍLA. PODE CONTER: SÍLICA, DIÓXIDO DE TITÂNIO, ERITROSINA, AZUL DA PRÚSSIA, TARTRAZINA, MICA
+       </div>
+      </div>
+     </div>
+
+    </main>
+   </div>
+  </div>
+       <!-- -------------------------------------JS-------------------------------------------------------------- -->
+  <script>
+    const defaultConfig = {
+      page_title: "Produtos & Composição"
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('page-title').textContent = config.page_title || defaultConfig.page_title;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["page_title", config.page_title || defaultConfig.page_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Busca
+    const searchInput = document.getElementById('searchInput');
+    const products = document.querySelectorAll('.product');
+    const categories = document.querySelectorAll('.category');
+
+    searchInput.addEventListener('input', function(e) {
+      const term = e.target.value.toLowerCase().trim();
+      
+      if (term === '') {
+        products.forEach(product => product.classList.remove('hidden'));
+        categories.forEach(category => category.style.display = 'block');
+        return;
+      }
+
+      categories.forEach(category => {
+        let hasVisible = false;
+        const categoryProducts = category.querySelectorAll('.product');
+        
+        categoryProducts.forEach(product => {
+          const searchData = product.getAttribute('data-search');
+          if (searchData.includes(term)) {
+            product.classList.remove('hidden');
+            hasVisible = true;
+          } else {
+            product.classList.add('hidden');
+          }
+        });
+
+        category.style.display = hasVisible ? 'block' : 'none';
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b59c62b47e000f1',t:'MTc2NzAxNjMwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
